@@ -92,7 +92,7 @@ function Demo({ ctx }) {
 
   return <>
     <ul>
-      <For each={todos.all}>
+      <For each={ctx.todos.all}>
         {todo => (
           <li>
             <input type="checkbox" checked={todo.done} />
