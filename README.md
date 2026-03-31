@@ -75,7 +75,7 @@ const TodosModel = createReflectedModel<Todos>(["all"], ["add"]);
 const ws = new WebSocket("/rpc");
 const rpc = new RPCClient({
   send: ws.send.bind(ws),
-  onMessage: ws.addEventListener.bind(ws, "message"),
+  onMessage: (cb) => ws.addEventListener("message", (e) => cb(e.data)),
   ready: new Promise((r) => ws.addEventListener("open", r, { once: true })),
 }, {});
 rpc.registerModel("Todo", TodoModel);
