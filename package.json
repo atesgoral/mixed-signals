@@ -4,6 +4,10 @@
   "description": "RPC Reflection for Preact Models & Signals: use Models/Signals from a somewhere else (server/worker/etc) as if they were here.",
   "type": "module",
   "exports": {
+    ".": {
+      "types": "./build/client.d.ts",
+      "default": "./build/client.js"
+    },
     "./server": {
       "types": "./build/server.d.ts",
       "default": "./build/server.js"
